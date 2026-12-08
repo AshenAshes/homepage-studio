@@ -2,6 +2,24 @@
 
 All notable changes to Homepage Studio are documented in this file.
 
+## 1.6.1 — 2026-12-09
+
+### 更新内容
+
+#### 改进
+
+- 日记输入框随正文增减自动伸缩，使用前后日期按钮或日历跳转时会按当天内容调整高度。
+- 长日记达到自动高度上限时才显示滚动条和右下角的斜线手柄，可拖动手柄继续增高输入框。
+
+### What's changed
+
+#### Improved
+
+- The journal editor grows and shrinks with its content and adjusts to the selected entry when you use the date arrows or calendar.
+- Long entries show a scrollbar and a single diagonal resize grip in the lower-right corner once the editor reaches its automatic height limit. Drag the grip to enlarge the editor.
+
+**Full Changelog**: [https://github.com/AshenAshes/homepage-studio/compare/1.6.0...1.6.1](https://github.com/AshenAshes/homepage-studio/compare/1.6.0...1.6.1)
+
 ## 1.6.0 — 2026-10-16
 
 ### 更新内容
