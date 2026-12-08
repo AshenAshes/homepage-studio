@@ -1,5 +1,5 @@
 import type { Component } from "obsidian";
-import { attachTaskInputAutosize } from "./TaskInputAutosize";
+import { attachTextareaAutosize } from "./TextareaAutosize";
 import { validateTaskText, type TaskTextValidationReason } from "../domain/tasks/taskOperations";
 
 interface TaskNameEditorOptions {
@@ -19,7 +19,7 @@ interface TaskNameEditorOptions {
 }
 
 export function attachTaskNameEditor(input: HTMLTextAreaElement, scope: Component, options: TaskNameEditorOptions): void {
-  const resize = attachTaskInputAutosize(input, scope);
+  const resize = attachTextareaAutosize(input, scope, "--task-editor-height");
   let composing = false;
   let saving = false;
   let finished = false;

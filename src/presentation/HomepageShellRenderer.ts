@@ -1,4 +1,5 @@
-import { attachTaskInputAutosize } from "./TaskInputAutosize";
+import { attachTextareaAutosize } from "./TextareaAutosize";
+import { attachJournalEditorAutosize } from "./JournalEditorAutosize";
 import { renderLayoutBoard } from "./LayoutBoard";
 import { getDefaultLayout } from "../domain/layout/layout";
 import type { TaskTextValidationReason } from "../domain/tasks/taskOperations";
@@ -1595,6 +1596,7 @@ const renderModule = (
       });
       attachAccessibleLabel(editor, journal, module.journal.editorLabel);
       editor.value = module.journal.content;
+      attachJournalEditorAutosize(editor, scope);
       let isComposing = false;
       scope.registerDomEvent(editor, "compositionstart", () => {
         isComposing = true;
@@ -1904,7 +1906,7 @@ const renderModule = (
       }
     });
     addInput.value = module.tasks.addDraft;
-    const resizeAddInput = attachTaskInputAutosize(addInput, scope);
+    const resizeAddInput = attachTextareaAutosize(addInput, scope, "--task-editor-height");
     attachAccessibleLabel(addInput, addForm, module.tasks.addPlaceholder);
     scope.registerDomEvent(addInput, "focus", () => {
       actions.beginTextInputInteraction();

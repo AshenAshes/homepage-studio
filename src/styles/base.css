@@ -1205,10 +1205,18 @@
   cursor: not-allowed;
 }
 
-.homepage-studio-journal-editor {
+.homepage-studio .homepage-studio-journal-editor {
+  --homepage-journal-editor-limit: 32rem;
+
   width: 100%;
+  height: var(--homepage-journal-editor-height, auto);
   min-height: 12rem;
-  resize: vertical;
+  max-height: var(--homepage-journal-editor-limit);
+  box-sizing: border-box;
+  field-sizing: content;
+  resize: none;
+  overflow-y: var(--homepage-textarea-measure-overflow, auto);
+  overflow-wrap: anywhere;
   padding: var(--size-4-4);
   border: 0;
   border-left: 2px solid var(--homepage-klein);
@@ -1220,6 +1228,21 @@
   font-family: var(--font-text-theme);
   font-size: var(--font-ui-medium);
   line-height: var(--line-height-normal);
+}
+
+.homepage-studio .homepage-studio-journal-editor[data-overflowing] {
+  height: var(--homepage-journal-editor-limit);
+  max-height: none;
+  resize: vertical;
+}
+
+.homepage-studio .homepage-studio-journal-editor[data-overflowing]::-webkit-resizer {
+  background: linear-gradient(
+    135deg,
+    transparent 43%,
+    var(--homepage-muted) 49% 51%,
+    transparent 57%
+  ) right 4px bottom 4px / 7px 7px no-repeat;
 }
 
 .homepage-studio-journal-preview {
